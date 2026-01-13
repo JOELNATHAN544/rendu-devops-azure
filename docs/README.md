@@ -38,27 +38,27 @@ L'application de vote est une architecture moderne basée sur le cloud Azure, co
 - **HTTP Client** : Axios
 
 **Structure des vues :**
-- **Identification** (`/`) : Inscription/connexion des utilisateurs
+- **Authentification** (`/`) : Inscription/connexion des utilisateurs
 - **Vote** (`/vote`) : Interface de vote avec la question "François Bayrou nous manque-t-il ?"
 - **Résultats** (`/results`) : Affichage des statistiques de vote en temps réel
 
 #### 2. Backend (Azure Functions - Python)
 - **Technologie** : Azure Functions avec Python 3.10
 - **Authentification** : Niveau anonyme pour l'accès public
-- **Hashage des mots de passe** : bcrypt
+- **Hachage des mots de passe** : bcrypt
 - **Base de données** : Azure Cosmos DB avec binding natif
 
 #### 3. Base de données (Azure Cosmos DB)
 - **Type** : Base de données NoSQL
 - **Collections** :
-  - `users` : Stockage des utilisateurs (username, email, mot de passe hashé)
+  - `users` : Stockage des utilisateurs (username, email, mot de passe haché)
   - `votes` : Stockage des votes avec référence à l'utilisateur
 
 ### Flux de données
 
 1. **Inscription utilisateur** :
    ```
-   Frontend → POST /postUser → Hashage bcrypt → Cosmos DB (users)
+   Frontend → POST /postUser → Hachage bcrypt → Cosmos DB (users)
    ```
 
 2. **Vote** :
@@ -81,7 +81,7 @@ L'application de vote est une architecture moderne basée sur le cloud Azure, co
 
 **Endpoint :** `POST /postUser`
 
-**Description :** Crée un nouveau compte utilisateur avec mot de passe hashé.
+**Description :** Crée un nouveau compte utilisateur avec mot de passe haché.
 
 **Corps de la requête :**
 ```json
